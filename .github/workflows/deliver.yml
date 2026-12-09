@@ -154,6 +154,9 @@ jobs:
     name: Release
     needs: deploy-prod
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # gh release create needs to write the tag and release
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
       - name: Cut a release with notes generated from merged PRs
